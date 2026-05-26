@@ -96,9 +96,9 @@ const translations = {
     "portfolio.transylvaniaText": "Un proyecto creado por Flaviu Maxim Capalnas con identidad, relato y presencia online.",
     "portfolio.dreamTag": "Proyecto web",
     "portfolio.dreamText": "Portfolio y presencia digital para mostrar servicios, actividad profesional y confianza.",
-    "portfolio.lasPiscinasTag": "Carta digital",
+    "portfolio.lasPiscinasTag": "Cartas digitales para bares y restaurantes",
     "portfolio.lasPiscinasText": "Carta digital web para Bar Las Piscinas Fuenmayor, pensada para acceder desde movil mediante codigo QR.",
-    "portfolio.papeo2Tag": "Carta digital",
+    "portfolio.papeo2Tag": "Cartas digitales para bares y restaurantes",
     "portfolio.papeo2Text": "Carta digital web para Bodegon Papeo 2, organizada por secciones y adaptada para movil.",
     "company.kicker": "Flamax Media",
     "company.title": "Una empresa pequena para proyectos que quieren empezar fuerte.",
@@ -207,9 +207,9 @@ const translations = {
     "portfolio.transylvaniaText": "A project created by Flaviu Maxim Capalnas with identity, story and online presence.",
     "portfolio.dreamTag": "Web project",
     "portfolio.dreamText": "Portfolio and digital presence to show services, professional activity and trust.",
-    "portfolio.lasPiscinasTag": "Digital menu",
+    "portfolio.lasPiscinasTag": "Digital menus for bars and restaurants",
     "portfolio.lasPiscinasText": "Digital web menu for Bar Las Piscinas Fuenmayor, built for mobile access through a QR code.",
-    "portfolio.papeo2Tag": "Digital menu",
+    "portfolio.papeo2Tag": "Digital menus for bars and restaurants",
     "portfolio.papeo2Text": "Digital web menu for Bodegon Papeo 2, organized by sections and adapted for mobile.",
     "company.kicker": "Flamax Media",
     "company.title": "A small company for projects that want to start strong.",
@@ -282,6 +282,28 @@ function setLanguage(lang) {
   localStorage.setItem("flamax-language", lang);
 }
 
+function initPortfolioDepthEffect() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  document.querySelectorAll(".portfolio-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+
+      card.style.setProperty("--depth-rotate-x", `${(-y * 10).toFixed(2)}deg`);
+      card.style.setProperty("--depth-rotate-y", `${(x * 10).toFixed(2)}deg`);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--depth-rotate-x", "0deg");
+      card.style.setProperty("--depth-rotate-y", "0deg");
+    });
+  });
+}
+
 menuBtn.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
   menuBtn.setAttribute("aria-expanded", String(isOpen));
@@ -300,4 +322,5 @@ languageButtons.forEach((button) => {
   });
 });
 
+initPortfolioDepthEffect();
 setLanguage(localStorage.getItem("flamax-language") || "es");

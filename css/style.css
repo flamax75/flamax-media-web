@@ -439,6 +439,16 @@ h3 {
   box-shadow: 0 28px 70px rgba(21, 20, 18, .18);
 }
 
+.portfolio-card:hover {
+  transform:
+    perspective(900px)
+    translateY(-12px)
+    rotateX(var(--depth-rotate-x, 0deg))
+    rotateY(var(--depth-rotate-y, 0deg))
+    scale(1.018);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .32);
+}
+
 .service-card.featured:hover,
 .service-card.dark:hover,
 .portfolio-card.accent:hover,
@@ -844,9 +854,12 @@ h3 {
 }
 
 .portfolio-card {
+  --depth-rotate-x: 0deg;
+  --depth-rotate-y: 0deg;
   min-height: 310px;
   display: flex;
   flex-direction: column;
+  transform-style: preserve-3d;
   background:
     linear-gradient(145deg, rgba(255, 255, 255, .52), rgba(255, 255, 255, .08)),
     var(--paper-2);
@@ -1006,6 +1019,10 @@ h3 {
   .contact-info:hover,
   .about-mark:hover {
     transform: none;
+  }
+
+  .portfolio-card {
+    transform-style: flat;
   }
 }
 
