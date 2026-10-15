@@ -885,6 +885,14 @@ h3 {
   text-transform: uppercase;
 }
 
+.portfolio-logo {
+  width: 100%;
+  height: 100px;
+  margin-bottom: 28px;
+  object-fit: contain;
+  object-position: left center;
+}
+
 .portfolio-card a {
   margin-top: auto;
   padding-top: 26px;
