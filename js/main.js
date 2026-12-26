@@ -1,330 +1,91 @@
+const translations = {
+  es: {
+    "meta.home.title":"Desarrollo de software con Python en Logroño | Flamax Media","meta.home.description":"Desarrollo de software con Python, aplicaciones empresariales, páginas web y soluciones digitales para autónomos y pymes en Logroño y La Rioja.",
+    "meta.services.title":"Soluciones digitales y software empresarial | Flamax Media","meta.services.description":"Desarrollo web, software con Python, PWA, gestión empresarial, bases de datos, comercio electrónico, automatización y soporte técnico.",
+    "meta.method.title":"Tecnologías y metodología de desarrollo | Flamax Media","meta.method.description":"Ingeniería de software asistida por IA con Python, Django, Flask, bases de datos, pruebas, control de versiones y despliegue profesional.",
+    "meta.portfolio.title":"Proyectos de software y desarrollo web | Flamax Media","meta.portfolio.description":"Portfolio de Flamax Media: aplicaciones empresariales, software hostelero, PWA, webs corporativas y proyectos de digitalización.",
+    "meta.company.title":"El fundador de Flamax Media | Flaviu Maxim","meta.company.description":"Conoce a Flaviu Maxim: formación en ingeniería, más de veinte años de experiencia empresarial y especialización en programación Python.",
+    "meta.contact.title":"Contacto para desarrollo de software en Logroño | Flamax Media","meta.contact.description":"Contacta con Flamax Media por WhatsApp, teléfono o correo para estudiar una web, aplicación empresarial o solución digital para tu negocio.",
+    "a11y.skip":"Saltar al contenido","nav.label":"Navegación principal","nav.menu":"Abrir menú","nav.language":"Elegir idioma","nav.home":"Inicio","nav.services":"Soluciones digitales","nav.projects":"Proyectos","nav.technology":"Tecnologías y metodología","nav.about":"Sobre nosotros","nav.contact":"Contacto",
+    "hero.brandline":"Desarrollo de software y soluciones digitales","hero.title":"Soluciones digitales para negocios reales.","hero.lead":"Desarrollamos páginas web corporativas, aplicaciones empresariales y herramientas de gestión personalizadas para autónomos, profesionales y pequeñas empresas.","hero.tech":"Trabajamos con Python, frameworks de desarrollo web, bases de datos y tecnologías modernas, combinando los fundamentos de la programación tradicional con la inteligencia artificial.","hero.visualLabel":"Tecnologías principales","hero.signal":"Nuestro enfoque","hero.difference":"Conocimiento técnico. Inteligencia artificial. Soluciones reales.",
+    "home.principleLabel":"Principio de trabajo","home.principle":"La inteligencia artificial acelera nuestro trabajo. El criterio técnico dirige nuestras decisiones.","home.solutionsKicker":"Qué desarrollamos","home.solutionsTitle":"Tecnología útil, explicada con claridad.","home.solutionsIntro":"Construimos herramientas que ayudan a presentar mejor un negocio, organizar su información y reducir tareas repetitivas.","home.webTitle":"Web corporativa","home.webText":"Una presencia profesional, rápida y preparada para móviles.","home.softwareTitle":"Software empresarial","home.softwareText":"Gestión adaptada a la forma real de trabajar de cada negocio.","home.automationTitle":"Automatización","home.automationText":"Menos tareas manuales y procesos internos más ordenados.","home.supportTitle":"Soporte técnico","home.supportText":"Alojamiento, actualizaciones, copias de seguridad y evolución.","home.pythonKicker":"Eje tecnológico","home.pythonTitle":"Python para convertir procesos de negocio en software mantenible.","home.pythonText":"Python es el lenguaje principal de nuestro entorno de desarrollo empresarial. Lo combinamos con Django, Flask y bases de datos relacionales cuando una solución necesita lógica, usuarios, documentos o información estructurada.","home.technologyLink":"Conoce nuestras tecnologías y metodología","home.projectsKicker":"Proyectos reales","home.projectsTitle":"Software, digitalización y webs corporativas.",
+    "cta.solutions":"Descubre nuestras soluciones","cta.projects":"Ver nuestros proyectos","cta.allProjects":"Ver todos los proyectos","cta.kicker":"Hablemos de tu negocio","cta.title":"¿Necesitas una solución digital práctica?","cta.text":"Cuéntanos qué necesita tu negocio y estudiaremos la mejor manera de ayudarte.","cta.tellUs":"Cuéntanos qué necesita tu negocio","cta.whatsapp":"Contactar por WhatsApp",
+    "project.metalManagementShort":"Aplicación empresarial para clientes, trabajos, agenda, albaranes, facturación y documentos PDF.","project.pyryfShort":"Plataforma de digitalización hostelera y gestión multirestaurante.","project.metalWebShort":"Web corporativa industrial con diseño dinámico, adaptación móvil y PWA.",
+    "services.kicker":"Soluciones digitales","services.title":"Tecnología que resuelve necesidades concretas.","services.intro":"Diseñamos cada solución alrededor de la operativa del negocio. Explicamos las opciones con claridad y elegimos la tecnología adecuada, sin añadir complejidad que no aporte valor.","services.label":"Servicios principales","services.webTitle":"Desarrollo web corporativo","services.webText":"Páginas profesionales, personalizadas y adaptadas a móviles para presentar servicios, generar confianza y facilitar el contacto.","services.web1":"Diseño personalizado y responsive","services.web2":"SEO, WhatsApp y contacto directo","services.web3":"Dominio personalizado","services.pythonTitle":"Desarrollo de software con Python","services.pythonText":"Aplicaciones personalizadas con Python, Django o Flask para resolver necesidades operativas que una herramienta genérica no cubre bien.","services.pythonBenefit":"Beneficio: el software se adapta al negocio, no al revés.","services.pwaTitle":"Aplicaciones web progresivas — PWA","services.pwaText":"Aplicaciones instalables en móviles, tabletas y ordenadores, accesibles desde la web sin depender de una tienda de aplicaciones.","services.pwaBenefit":"Beneficio: acceso rápido y una experiencia similar a una app.","services.managementTitle":"Software de gestión empresarial","services.managementText":"Herramientas para organizar clientes, trabajos, agendas, presupuestos cuando corresponda, albaranes, facturas, documentos y procesos internos.","services.managementBenefit":"Beneficio: toda la información necesaria en un flujo de trabajo coherente.","services.databaseTitle":"Bases de datos","services.databaseText":"Diseño y organización de información empresarial mediante PostgreSQL, SQLite y SQL, según el volumen y las necesidades del proyecto.","services.databaseBenefit":"Beneficio: datos ordenados, consultables y preparados para crecer.","services.shopTitle":"Comercio electrónico","services.shopText":"Tiendas online, catálogos digitales, sistemas de pedidos e integraciones de pago para vender o recibir encargos por internet.","services.shopBenefit":"Beneficio: un canal de venta disponible y fácil de utilizar.","services.automationTitle":"Automatización y digitalización","services.automationText":"Herramientas para reducir tareas repetitivas, simplificar procedimientos y mejorar la organización de pequeños negocios.","services.automationBenefit":"Beneficio: menos tiempo en tareas manuales y menos errores evitables.","services.supportTitle":"Mantenimiento y soporte técnico","services.supportText":"Alojamiento, dominios, actualizaciones, copias de seguridad y mantenimiento para que la solución siga funcionando y pueda evolucionar.","services.supportBenefit":"Beneficio: continuidad, seguridad operativa y acompañamiento técnico.","services.rightTechKicker":"La tecnología adecuada","services.rightTechTitle":"No todos los proyectos necesitan un backend.","services.rightTechText":"Una web corporativa estática puede ser la opción más rápida y eficiente. Python, Django, Flask y una base de datos entran en juego cuando el proyecto requiere usuarios, gestión, lógica de negocio, documentos o información dinámica.",
+    "method.kicker":"Tecnología con criterio","method.title":"Ingeniería de software asistida por inteligencia artificial.","method.intro":"En Flamax Media combinamos los fundamentos de la programación tradicional con las posibilidades de la inteligencia artificial.","tech.kicker":"Nuestro entorno tecnológico","tech.title":"Una base sólida para cada tipo de proyecto.","tech.intro":"Python, Django y Flask ocupan un lugar central en las aplicaciones con backend. El resto del entorno cubre interfaz, datos, despliegue y mantenimiento.","tech.pythonText":"Lenguaje principal para lógica de negocio, automatización y desarrollo de aplicaciones.","tech.djangoText":"Framework completo para aplicaciones empresariales estructuradas y seguras.","tech.flaskText":"Framework flexible para servicios web y soluciones ajustadas a necesidades concretas.","tech.backend":"Programación y backend","tech.backendText":"Desarrollo e integración de API para conectar funciones y servicios.","tech.data":"Bases de datos","tech.dataText":"SQL y diseño de modelos de datos adaptados a la información del negocio.","tech.frontend":"Frontend y desarrollo web","tech.frontendText":"Interfaces responsive, accesibles y preparadas para distintos dispositivos.","tech.infrastructure":"Infraestructura y despliegue","tech.infrastructureText":"Docker Compose, VPS, dominios, control de versiones y copias de seguridad.","method.approachKicker":"Responsabilidad técnica","method.approachTitle":"La IA apoya el desarrollo; no sustituye el análisis.","method.p1":"Trabajamos con Python, frameworks como Django y Flask, bases de datos relacionales y tecnologías modernas de desarrollo web.","method.p2":"Nuestro enfoque va más allá del denominado vibe coding. No nos limitamos a generar aplicaciones mediante instrucciones a una inteligencia artificial.","method.p3":"Aplicamos análisis de necesidades, diseño de arquitecturas, programación, control de versiones, pruebas y procedimientos de mantenimiento.","method.p4":"Utilizamos la inteligencia artificial para acelerar el desarrollo, optimizar procesos, detectar errores y mejorar la productividad, manteniendo la supervisión técnica de cada proyecto.","method.p5":"El objetivo es desarrollar soluciones funcionales, fiables, mantenibles y adaptadas a las necesidades reales de cada negocio.","method.stepsLabel":"Fases de desarrollo","method.step1Title":"Análisis de necesidades","method.step1Text":"Entender el negocio, sus usuarios y el problema antes de proponer tecnología.","method.step2Title":"Diseño y arquitectura","method.step2Text":"Definir datos, componentes y decisiones técnicas para construir con orden.","method.step3Title":"Desarrollo asistido por IA","method.step3Text":"Programar con herramientas modernas y supervisión técnica continua.","method.step4Title":"Pruebas y validación","method.step4Text":"Comprobar funciones, errores, accesibilidad y comportamiento en dispositivos.","method.step5Title":"Implantación y despliegue","method.step5Text":"Preparar el entorno, publicar y verificar el funcionamiento de la solución.","method.step6Title":"Mantenimiento y evolución","method.step6Text":"Actualizar, proteger y adaptar la herramienta cuando cambian las necesidades.",
+    "portfolio.kicker":"Proyectos","portfolio.title":"Soluciones desarrolladas para contextos reales.","portfolio.intro":"Aplicaciones privadas, plataformas de gestión, digitalización de negocios y páginas corporativas. Selecciona cualquier proyecto para conocer sus detalles.","portfolio.label":"Portfolio de proyectos","portfolio.open":"Ver ficha","portfolio.close":"Cerrar ficha","portfolio.features":"Funcionalidades principales","portfolio.technologies":"Tecnologías","portfolio.visit":"Visitar proyecto","portfolio.metalManagementTag":"Software empresarial","portfolio.pyryfTag":"Software hostelero","portfolio.metalWebTag":"Web corporativa industrial","portfolio.joseTag":"Web profesional","portfolio.grajeraTag":"Digitalización hostelera","portfolio.dreamTag":"Web corporativa","portfolio.papeoTag":"Digitalización hostelera","portfolio.piscinasTag":"Digitalización de negocio","portfolio.transylvaniaTag":"Proyecto cultural y artístico",
+    "company.kicker":"Flamax Media","company.title":"El fundador de Flamax Media.","company.role":"Ingeniería · Empresa · Software","company.quote":"Flamax Media nace de la unión de mi formación en ingeniería, mi experiencia empresarial y mi pasión por la tecnología.","company.p1":"Soy Flaviu Maxim, titulado en ingeniería por la Universidad Politécnica de Timișoara en el año 2000.","company.p2":"Durante más de veinte años he desarrollado mi actividad empresarial en España, adquiriendo experiencia en gestión de negocios, organización de procesos y resolución de problemas operativos.","company.p3":"He complementado mi formación universitaria con una preparación específica en programación y desarrollo de software, obteniendo una titulación formativa en Python a través de Deusto Formación y ampliando mis conocimientos mediante la plataforma educativa Hola Mundo, de Nicolás Schürmann.","company.p4":"Mi formación y aprendizaje tecnológico abarcan la programación en Python, frameworks como Django y Flask, HTML, CSS, JavaScript, bases de datos, SQL, Docker, Docker Compose, Linux, Git y tecnologías modernas de desarrollo web.","company.p5":"Mi metodología combina los conocimientos técnicos, la experiencia práctica en el desarrollo de aplicaciones y el aprovechamiento de las herramientas de inteligencia artificial.","company.p6":"Flamax Media nace de la unión de mi formación en ingeniería, mi experiencia empresarial y mi pasión por la tecnología.","company.p7":"Mi objetivo es acercar el desarrollo de software y las herramientas digitales a autónomos, profesionales y pequeñas empresas, creando soluciones prácticas, funcionales y adaptadas a sus necesidades reales.","company.p8":"Utilizo la inteligencia artificial como herramienta para acelerar el desarrollo y mejorar la productividad, manteniendo el criterio y la supervisión técnica de cada proyecto.","company.trainingKicker":"Formación y trayectoria","company.trainingTitle":"Una base técnica unida a experiencia empresarial.","company.university":"Universidad Politécnica de Timișoara","company.engineering":"Ingeniería — 2000.","company.deusto":"Programación en Python.","company.holamundo":"Hola Mundo — Nicolás Schürmann","company.holamundoText":"Formación complementaria en programación y desarrollo de software.","company.experience":"Experiencia empresarial","company.experienceText":"Más de veinte años de gestión de negocios.",
+    "contact.kicker":"Contacto directo","contact.title":"Cuéntanos qué necesita tu negocio.","contact.intro":"¿Tienes un negocio y necesitas una solución digital? Cuéntanos qué necesitas y estudiaremos la mejor manera de ayudarte.","contact.recommended":"Contacto recomendado","contact.whatsappText":"Escríbenos una breve descripción del negocio, el problema que quieres resolver y cualquier idea que ya tengas.","contact.phone":"Teléfono","contact.call":"Llamar","contact.email":"Correo electrónico","contact.write":"Escribir","contact.location":"Área de trabajo","contact.remote":"Proyectos online en España","contact.helpKicker":"Para orientarte mejor","contact.helpTitle":"Tres datos son suficientes para empezar.","contact.help1":"Qué actividad desarrolla tu negocio.","contact.help2":"Qué tarea, problema o necesidad quieres resolver.","contact.help3":"Si ya existe una web o herramienta que debamos conocer.",
+    "footer.claim":"Desarrollo de software y soluciones digitales.","footer.rights":"Todos los derechos reservados.","pwa.install":"Instalar aplicación"
+  },
+  en: {
+    "meta.home.title":"Python Software Development in Logroño | Flamax Media","meta.home.description":"Python software development, business applications, websites and digital solutions for freelancers and small businesses in Logroño and La Rioja.",
+    "meta.services.title":"Digital Solutions and Business Software | Flamax Media","meta.services.description":"Web development, Python software, PWAs, business management, databases, e-commerce, automation and technical support.",
+    "meta.method.title":"Development Technologies and Methodology | Flamax Media","meta.method.description":"AI-assisted software engineering with Python, Django, Flask, databases, testing, version control and professional deployment.",
+    "meta.portfolio.title":"Software and Web Development Projects | Flamax Media","meta.portfolio.description":"Flamax Media portfolio: business applications, hospitality software, PWAs, corporate websites and digitisation projects.",
+    "meta.company.title":"The Founder of Flamax Media | Flaviu Maxim","meta.company.description":"Meet Flaviu Maxim: engineering education, over twenty years of business experience and specialist training in Python programming.",
+    "meta.contact.title":"Software Development Contact in Logroño | Flamax Media","meta.contact.description":"Contact Flamax Media by WhatsApp, phone or email to discuss a website, business application or digital solution.",
+    "a11y.skip":"Skip to content","nav.label":"Main navigation","nav.menu":"Open menu","nav.language":"Choose language","nav.home":"Home","nav.services":"Digital solutions","nav.projects":"Projects","nav.technology":"Technologies and method","nav.about":"About us","nav.contact":"Contact",
+    "hero.brandline":"Software development and digital solutions","hero.title":"Digital solutions for real businesses.","hero.lead":"We develop corporate websites, business applications and custom management tools for freelancers, professionals and small businesses.","hero.tech":"We work with Python, web development frameworks, databases and modern technologies, combining traditional programming foundations with artificial intelligence.","hero.visualLabel":"Core technologies","hero.signal":"Our approach","hero.difference":"Technical knowledge. Artificial intelligence. Real solutions.",
+    "home.principleLabel":"Working principle","home.principle":"Artificial intelligence speeds up our work. Technical judgement guides our decisions.","home.solutionsKicker":"What we develop","home.solutionsTitle":"Useful technology, explained clearly.","home.solutionsIntro":"We build tools that help businesses present themselves better, organise information and reduce repetitive tasks.","home.webTitle":"Corporate websites","home.webText":"A professional, fast presence prepared for mobile devices.","home.softwareTitle":"Business software","home.softwareText":"Management adapted to how each business actually works.","home.automationTitle":"Automation","home.automationText":"Fewer manual tasks and better organised internal processes.","home.supportTitle":"Technical support","home.supportText":"Hosting, updates, backups and ongoing development.","home.pythonKicker":"Core technology","home.pythonTitle":"Python turns business processes into maintainable software.","home.pythonText":"Python is the primary language in our business development environment. We combine it with Django, Flask and relational databases when a solution needs logic, users, documents or structured information.","home.technologyLink":"Explore our technologies and methodology","home.projectsKicker":"Real projects","home.projectsTitle":"Software, digitisation and corporate websites.",
+    "cta.solutions":"Discover our solutions","cta.projects":"View our projects","cta.allProjects":"View all projects","cta.kicker":"Tell us about your business","cta.title":"Do you need a practical digital solution?","cta.text":"Tell us what your business needs and we will study the best way to help.","cta.tellUs":"Tell us what your business needs","cta.whatsapp":"Contact via WhatsApp",
+    "project.metalManagementShort":"Business application for clients, jobs, scheduling, delivery notes, invoicing and PDF documents.","project.pyryfShort":"Hospitality digitisation and multi-restaurant management platform.","project.metalWebShort":"Industrial corporate website with dynamic design, mobile adaptation and PWA technology.",
+    "services.kicker":"Digital solutions","services.title":"Technology that solves specific needs.","services.intro":"We design each solution around business operations. We explain the options clearly and choose the right technology without adding complexity that provides no value.","services.label":"Main services","services.webTitle":"Corporate web development","services.webText":"Professional, custom, mobile-friendly websites that present services, build trust and make contact easy.","services.web1":"Custom, responsive design","services.web2":"SEO, WhatsApp and direct contact","services.web3":"Custom domain","services.pythonTitle":"Python software development","services.pythonText":"Custom applications using Python, Django or Flask to solve operational needs that generic tools do not cover well.","services.pythonBenefit":"Benefit: the software adapts to the business, not the other way round.","services.pwaTitle":"Progressive web applications — PWA","services.pwaText":"Applications that can be installed on phones, tablets and computers, accessed from the web without relying on an app store.","services.pwaBenefit":"Benefit: quick access and an app-like experience.","services.managementTitle":"Business management software","services.managementText":"Tools to organise clients, jobs, schedules, quotes where appropriate, delivery notes, invoices, documents and internal processes.","services.managementBenefit":"Benefit: all required information within one coherent workflow.","services.databaseTitle":"Databases","services.databaseText":"Business information design and organisation using PostgreSQL, SQLite and SQL according to project volume and needs.","services.databaseBenefit":"Benefit: organised, searchable data ready to grow.","services.shopTitle":"E-commerce","services.shopText":"Online shops, digital catalogues, ordering systems and payment integrations for selling or receiving orders online.","services.shopBenefit":"Benefit: an available, easy-to-use sales channel.","services.automationTitle":"Automation and digitisation","services.automationText":"Tools to reduce repetitive tasks, simplify procedures and improve the organisation of small businesses.","services.automationBenefit":"Benefit: less time spent on manual tasks and fewer avoidable errors.","services.supportTitle":"Maintenance and technical support","services.supportText":"Hosting, domains, updates, backups and maintenance so the solution keeps working and can evolve.","services.supportBenefit":"Benefit: continuity, operational security and technical support.","services.rightTechKicker":"The right technology","services.rightTechTitle":"Not every project needs a backend.","services.rightTechText":"A static corporate website may be the fastest and most efficient option. Python, Django, Flask and a database come into play when the project needs users, management, business logic, documents or dynamic information.",
+    "method.kicker":"Technology with judgement","method.title":"Artificial-intelligence-assisted software engineering.","method.intro":"At Flamax Media we combine traditional programming foundations with the possibilities of artificial intelligence.","tech.kicker":"Our technology environment","tech.title":"A solid foundation for every type of project.","tech.intro":"Python, Django and Flask take centre stage in backend applications. The rest of the environment covers interfaces, data, deployment and maintenance.","tech.pythonText":"Primary language for business logic, automation and application development.","tech.djangoText":"A complete framework for structured, secure business applications.","tech.flaskText":"A flexible framework for web services and focused solutions.","tech.backend":"Programming and backend","tech.backendText":"API development and integration to connect functions and services.","tech.data":"Databases","tech.dataText":"SQL and data model design adapted to business information.","tech.frontend":"Frontend and web development","tech.frontendText":"Responsive, accessible interfaces prepared for different devices.","tech.infrastructure":"Infrastructure and deployment","tech.infrastructureText":"Docker Compose, VPS servers, domains, version control and backups.","method.approachKicker":"Technical responsibility","method.approachTitle":"AI supports development; it does not replace analysis.","method.p1":"We work with Python, frameworks such as Django and Flask, relational databases and modern web development technologies.","method.p2":"Our approach goes beyond so-called vibe coding. We do not merely generate applications through instructions to artificial intelligence.","method.p3":"We apply needs analysis, architecture design, programming, version control, testing and maintenance procedures.","method.p4":"We use artificial intelligence to speed up development, optimise processes, detect errors and improve productivity while maintaining technical supervision of every project.","method.p5":"The goal is to develop functional, reliable, maintainable solutions adapted to each business's real needs.","method.stepsLabel":"Development stages","method.step1Title":"Needs analysis","method.step1Text":"Understand the business, its users and the problem before proposing technology.","method.step2Title":"Design and architecture","method.step2Text":"Define data, components and technical decisions for an orderly build.","method.step3Title":"AI-assisted development","method.step3Text":"Program with modern tools and continuous technical supervision.","method.step4Title":"Testing and validation","method.step4Text":"Check functions, errors, accessibility and behaviour across devices.","method.step5Title":"Implementation and deployment","method.step5Text":"Prepare the environment, publish and verify the solution.","method.step6Title":"Maintenance and evolution","method.step6Text":"Update, protect and adapt the tool as needs change.",
+    "portfolio.kicker":"Projects","portfolio.title":"Solutions developed for real-world settings.","portfolio.intro":"Private applications, management platforms, business digitisation and corporate websites. Select any project to see its details.","portfolio.label":"Project portfolio","portfolio.open":"View details","portfolio.close":"Close details","portfolio.features":"Main features","portfolio.technologies":"Technologies","portfolio.visit":"Visit project","portfolio.metalManagementTag":"Business software","portfolio.pyryfTag":"Hospitality software","portfolio.metalWebTag":"Industrial corporate website","portfolio.joseTag":"Professional website","portfolio.grajeraTag":"Hospitality digitisation","portfolio.dreamTag":"Corporate website","portfolio.papeoTag":"Hospitality digitisation","portfolio.piscinasTag":"Business digitisation","portfolio.transylvaniaTag":"Cultural and artistic project",
+    "company.kicker":"Flamax Media","company.title":"The founder of Flamax Media.","company.role":"Engineering · Business · Software","company.quote":"Flamax Media was born from the combination of my engineering education, business experience and passion for technology.","company.p1":"I am Flaviu Maxim, an engineering graduate from the Polytechnic University of Timișoara in 2000.","company.p2":"For more than twenty years I have carried out business activities in Spain, gaining experience in business management, process organisation and solving operational problems.","company.p3":"I have complemented my university education with specific training in programming and software development, obtaining a Python training qualification through Deusto Formación and expanding my knowledge through Nicolás Schürmann's Hola Mundo educational platform.","company.p4":"My technological education and learning cover Python programming, frameworks such as Django and Flask, HTML, CSS, JavaScript, databases, SQL, Docker, Docker Compose, Linux, Git and modern web development technologies.","company.p5":"My methodology combines technical knowledge, practical application development experience and the use of artificial-intelligence tools.","company.p6":"Flamax Media was born from the combination of my engineering education, business experience and passion for technology.","company.p7":"My goal is to bring software development and digital tools to freelancers, professionals and small businesses by creating practical, functional solutions adapted to their real needs.","company.p8":"I use artificial intelligence as a tool to speed up development and improve productivity while maintaining technical judgement and supervision for every project.","company.trainingKicker":"Education and experience","company.trainingTitle":"A technical foundation combined with business experience.","company.university":"Polytechnic University of Timișoara","company.engineering":"Engineering — 2000.","company.deusto":"Python programming.","company.holamundo":"Hola Mundo — Nicolás Schürmann","company.holamundoText":"Complementary training in programming and software development.","company.experience":"Business experience","company.experienceText":"More than twenty years in business management.",
+    "contact.kicker":"Direct contact","contact.title":"Tell us what your business needs.","contact.intro":"Do you run a business and need a digital solution? Tell us what you need and we will study the best way to help.","contact.recommended":"Recommended contact","contact.whatsappText":"Send us a short description of the business, the problem you want to solve and any ideas you already have.","contact.phone":"Phone","contact.call":"Call","contact.email":"Email","contact.write":"Write","contact.location":"Service area","contact.remote":"Online projects across Spain","contact.helpKicker":"To guide you better","contact.helpTitle":"Three details are enough to get started.","contact.help1":"What your business does.","contact.help2":"Which task, problem or need you want to solve.","contact.help3":"Whether there is an existing website or tool we should know about.",
+    "footer.claim":"Software development and digital solutions.","footer.rights":"All rights reserved.","pwa.install":"Install app"
+  }
+};
+
+const projectData = {
+  es: {
+    "metal-management":{title:"METAL.LAB Gestión",category:"Software empresarial",description:"Aplicación de gestión empresarial personalizada para el sector industrial.",features:["Gestión de clientes","Gestión de trabajos","Agenda","Albaranes","Facturación","Generación de documentos PDF"],tech:"Python · Django · PostgreSQL · Docker · Linux",privateNote:"Aplicación empresarial de acceso privado. No se publican credenciales, documentos ni información de clientes.",visual:"metal"},
+    pyryf:{title:"PyRyF",category:"Software hostelero",description:"Plataforma de digitalización hostelera y gestión multirrestaurante.",features:["Cartas digitales","Menús diarios","Códigos QR","Información de alérgenos","Generación de documentos PDF","Tecnología PWA","Gestión independiente de restaurantes"],tech:"PWA",url:"https://pyryf.es",image:"assets/img/projects/pyryf.webp",alt:"Captura de la página pública de PyRyF"},
+    "metal-web":{title:"METAL.LAB",category:"Web corporativa industrial",description:"Web corporativa para una empresa del sector metalúrgico.",features:["Diseño corporativo industrial","Animaciones","Presentación dinámica","Adaptación móvil","Tecnología PWA"],tech:"PWA",url:"https://www.metallab.es",visual:"metal-web"},
+    "jose-molina":{title:"José Molina Psicólogo",category:"Web profesional",description:"Web corporativa personalizada para un profesional de la psicología.",features:["Diseño personalizado","Adaptación móvil","Tecnología PWA","Posicionamiento SEO","Contacto directo"],tech:"PWA",url:"https://josemolinapsicologo.es",image:"assets/img/projects/jose-molina.webp",alt:"Captura de la web de José Molina Psicólogo"},
+    "la-grajera":{title:"Restaurante La Grajera",category:"Digitalización hostelera",description:"Web oficial para Restaurante La Grajera en Logroño, desarrollada como centro de su presencia digital.",features:["Diseño responsive","Carta digital","Reservas","Galería","Horarios y ubicación","Acceso directo a sus canales de contacto"],url:"https://restaurantelagrajera.es",image:"assets/img/projects/la-grajera.webp",alt:"Captura de la web de Restaurante La Grajera"},
+    "dream-bouw":{title:"Dream Bouw Group",category:"Web corporativa",description:"Web corporativa para presentar los servicios, la actividad profesional y los proyectos de la empresa.",features:["Presentación de servicios","Contenido corporativo","Galería de proyectos","Contacto directo"],url:"https://dreambouwgroup.com",image:"assets/img/projects/dream-bouw.webp",alt:"Captura de la web de Dream Bouw Group"},
+    papeo:{title:"Bodegón Papeo 2",category:"Digitalización hostelera",description:"Carta digital web organizada por secciones y adaptada para consultar desde el móvil.",features:["Carta digital web","Contenido organizado por secciones","Adaptación móvil","Acceso rápido desde la mesa"],url:"https://flamax75.github.io/papeo2/",image:"assets/img/projects/papeo.webp",alt:"Captura de la carta digital de Bodegón Papeo 2"},
+    piscinas:{title:"Bar Las Piscinas de Fuenmayor",category:"Digitalización de negocio",description:"Carta digital web para acceder desde el móvil mediante código QR.",features:["Carta digital web","Acceso mediante código QR","Diseño adaptado a móviles","Contenido organizado por secciones"],url:"https://flamax75.github.io/carta-digital-bar-las-piscinas/",image:"assets/img/projects/piscinas.webp",alt:"Captura de la carta digital de Bar Las Piscinas de Fuenmayor"},
+    transylvania:{title:"Sueño de Transilvania",category:"Proyecto cultural y artístico",description:"Proyecto cultural, artístico y audiovisual de iniciativa propia.",features:["Contenido cultural","Proyecto artístico","Contenido audiovisual","Presencia web propia"],url:"https://suenodetransilvania.com",image:"assets/img/projects/sueno-transilvania.webp",alt:"Captura de Sueño de Transilvania"}
+  },
+  en: {
+    "metal-management":{title:"METAL.LAB Management",category:"Business software",description:"Custom business management application for the industrial sector.",features:["Client management","Job management","Schedule","Delivery notes","Invoicing","PDF document generation"],tech:"Python · Django · PostgreSQL · Docker · Linux",privateNote:"Private-access business application. No credentials, documents or client information are published.",visual:"metal"},
+    pyryf:{title:"PyRyF",category:"Hospitality software",description:"Hospitality digitisation and multi-restaurant management platform.",features:["Digital menus","Daily menus","QR codes","Allergen information","PDF generation","PWA technology","Independent restaurant management"],tech:"PWA",url:"https://pyryf.es",image:"assets/img/projects/pyryf.webp",alt:"Screenshot of the public PyRyF page"},
+    "metal-web":{title:"METAL.LAB",category:"Industrial corporate website",description:"Corporate website for a company in the metalworking sector.",features:["Industrial corporate design","Animations","Dynamic presentation","Mobile adaptation","PWA technology"],tech:"PWA",url:"https://www.metallab.es",visual:"metal-web"},
+    "jose-molina":{title:"José Molina Psychologist",category:"Professional website",description:"Custom corporate website for a psychology professional.",features:["Custom design","Mobile adaptation","PWA technology","SEO","Direct contact"],tech:"PWA",url:"https://josemolinapsicologo.es",image:"assets/img/projects/jose-molina.webp",alt:"Screenshot of the José Molina Psychologist website"},
+    "la-grajera":{title:"La Grajera Restaurant",category:"Hospitality digitisation",description:"Official website for La Grajera Restaurant in Logroño, developed as the centre of its digital presence.",features:["Responsive design","Digital menu","Reservations","Gallery","Opening hours and location","Direct access to contact channels"],url:"https://restaurantelagrajera.es",image:"assets/img/projects/la-grajera.webp",alt:"Screenshot of the La Grajera Restaurant website"},
+    "dream-bouw":{title:"Dream Bouw Group",category:"Corporate website",description:"Corporate website presenting the company's services, professional activity and projects.",features:["Service presentation","Corporate content","Project gallery","Direct contact"],url:"https://dreambouwgroup.com",image:"assets/img/projects/dream-bouw.webp",alt:"Screenshot of the Dream Bouw Group website"},
+    papeo:{title:"Bodegón Papeo 2",category:"Hospitality digitisation",description:"A digital web menu organised by section and adapted for mobile viewing.",features:["Digital web menu","Content organised by section","Mobile adaptation","Quick table access"],url:"https://flamax75.github.io/papeo2/",image:"assets/img/projects/papeo.webp",alt:"Screenshot of the Bodegón Papeo 2 digital menu"},
+    piscinas:{title:"Las Piscinas Bar in Fuenmayor",category:"Business digitisation",description:"A digital web menu designed for mobile access through a QR code.",features:["Digital web menu","QR code access","Mobile-friendly design","Content organised by section"],url:"https://flamax75.github.io/carta-digital-bar-las-piscinas/",image:"assets/img/projects/piscinas.webp",alt:"Screenshot of the Las Piscinas Bar digital menu"},
+    transylvania:{title:"Sueño de Transilvania",category:"Cultural and artistic project",description:"An original cultural, artistic and audiovisual project.",features:["Cultural content","Artistic project","Audiovisual content","Own web presence"],url:"https://suenodetransilvania.com",image:"assets/img/projects/sueno-transilvania.webp",alt:"Screenshot of Sueño de Transilvania"}
+  }
+};
+
+let currentLanguage = "es";
 const year = document.getElementById("year");
 const menuBtn = document.querySelector(".menu-btn");
 const navLinks = document.getElementById("navLinks");
 const languageButtons = document.querySelectorAll("[data-lang]");
 
-const translations = {
-  es: {
-    "meta.title": "Flamax Media | Paginas web y marketing digital en Logroño",
-    "meta.description": "Flamax Media crea paginas web, gestiona redes sociales y diseña publicidad para negocios, proyectos y eventos en Logroño, La Rioja.",
-    "meta.services.title": "Servicios de marketing digital en Logroño | Flamax Media",
-    "meta.services.description": "Servicios de marketing digital en Logroño: paginas web, redes sociales, carteles publicitarios y promocion de eventos con Flamax Media.",
-    "meta.method.title": "Metodo de trabajo para proyectos digitales | Flamax Media",
-    "meta.method.description": "Conoce el metodo de Flamax Media: ordenamos el mensaje, diseñamos las piezas necesarias y promocionamos tu proyecto digital.",
-    "meta.portfolio.title": "Proyectos y trabajos web | Flamax Media",
-    "meta.portfolio.description": "Explora proyectos de Flamax Media: presencia online, portfolios, identidad digital y trabajos de referencia para negocios y proyectos culturales.",
-    "meta.company.title": "Empresa de soluciones digitales en Logroño | Flamax Media",
-    "meta.company.description": "Flamax Media es una empresa de soluciones digitales en Logroño para paginas web, redes sociales, promocion, publicidad y eventos.",
-    "meta.contact.title": "Contacto en Logroño para web, redes y publicidad | Flamax Media",
-    "meta.contact.description": "Contacta con Flamax Media en Logroño por WhatsApp o email para crear tu pagina web, gestionar redes sociales o promocionar tu negocio.",
-    "nav.services": "Servicios",
-    "nav.method": "Metodo",
-    "nav.portfolios": "Proyectos",
-    "nav.company": "Empresa",
-    "nav.contact": "Hablemos",
-    "nav.label": "Navegacion principal",
-    "nav.menu": "Abrir menu",
-    "nav.language": "Elegir idioma",
-    "hero.kicker": "Webs, redes y publicidad para proyectos que necesitan moverse",
-    "hero.title": "Tu idea no necesita mas ruido. Necesita presencia, diseño y ejecucion.",
-    "hero.lead": "Creamos paginas web, llevamos redes sociales, diseñamos carteles y promocionamos eventos con una estrategia clara: que la gente entienda lo que haces y quiera dar el siguiente paso.",
-    "hero.cta": "Hablemos de tu proyecto",
-    "hero.portfolios": "Ver trabajos",
-    "hero.summaryLabel": "Resumen de Flamax Media",
-    "hero.orbitWeb": "Web",
-    "hero.orbitSocial": "Redes",
-    "hero.orbitAds": "Publicidad",
-    "hero.orbitEvents": "Eventos",
-    "hero.signalLabel": "Plan rapido",
-    "hero.signalTitle": "De idea a presencia digital",
-    "hero.signalText": "Definimos el mensaje, creamos las piezas y activamos los canales necesarios.",
-    "ticker.web": "Paginas web",
-    "ticker.social": "Redes sociales",
-    "ticker.posters": "Carteles publicitarios",
-    "ticker.events": "Promocion de eventos",
-    "ticker.ideas": "Ideas digitales",
-    "seo.kicker": "Marketing digital en Logroño",
-    "seo.title": "Paginas web, redes sociales y publicidad para negocios de La Rioja.",
-    "seo.text": "Flamax Media ayuda a negocios, marcas personales, eventos y proyectos culturales a tener una presencia digital clara: una web que explique bien lo que ofrecen, redes sociales con contenido coherente y piezas visuales preparadas para promocionar.",
-    "seo.label": "Especialidades de marketing digital",
-    "seo.webTitle": "Paginas web para negocios",
-    "seo.webText": "Creamos webs estaticas y dinamicas para presentar servicios, captar contactos y mostrar confianza desde el primer vistazo.",
-    "seo.socialTitle": "Gestion de redes sociales",
-    "seo.socialText": "Ordenamos el mensaje, preparamos contenido y mantenemos una imagen constante para que tu proyecto sea reconocible.",
-    "seo.localTitle": "Servicio desde La Rioja",
-    "seo.localText": "Trabajamos desde Logroño para clientes de La Rioja y proyectos online en España.",
-    "faq.kicker": "Preguntas frecuentes",
-    "faq.title": "Antes de empezar un proyecto digital.",
-    "faq.servicesQuestion": "Que servicios ofrece Flamax Media?",
-    "faq.servicesAnswer": "Creamos paginas web, gestionamos redes sociales, diseñamos carteles publicitarios y promocionamos eventos.",
-    "faq.areaQuestion": "Trabajais solo en Logroño?",
-    "faq.areaAnswer": "Trabajamos desde Logroño, La Rioja, pero tambien atendemos proyectos online en toda España.",
-    "faq.contactQuestion": "Como puedo pedir presupuesto?",
-    "faq.contactAnswer": "Puedes escribir por WhatsApp o email explicando que necesitas, en que punto esta tu proyecto y que objetivo quieres conseguir.",
-    "services.label": "Servicios principales",
-    "services.kicker": "Marketing que se entiende",
-    "services.title": "Hacemos lo que tu proyecto necesita para verse profesional y vender mejor.",
-    "services.intro": "Sin complicarlo: analizamos lo que tienes, ordenamos lo que quieres comunicar y construimos los soportes digitales y visuales que te faltan.",
-    "services.webTitle": "Paginas web que trabajan",
-    "services.webText": "Webs estaticas y dinamicas para negocios, servicios, portfolios, eventos y proyectos personales.",
-    "services.askWeb": "Pedir web",
-    "services.socialTitle": "Redes con sentido",
-    "services.socialText": "Creamos perfiles, preparamos contenido y mantenemos una imagen clara y constante.",
-    "services.postersTitle": "Carteles y piezas visuales",
-    "services.postersText": "Diseños para ofertas, anuncios, eventos, campanas y material promocional.",
-    "services.eventsTitle": "Eventos con visibilidad",
-    "services.eventsText": "Promocionamos eventos y proyectos especiales con contenido, redes y landing pages.",
-    "services.detailLabel": "Servicios digitales en detalle",
-    "services.detailWebTitle": "Diseño web para negocios y proyectos",
-    "services.detailWebText": "Creamos paginas web para explicar servicios, mostrar trabajos, recibir contactos y dar una imagen profesional a negocios locales, marcas personales y eventos.",
-    "services.detailSocialTitle": "Contenido y redes sociales",
-    "services.detailSocialText": "Preparamos perfiles, publicaciones y piezas visuales para que tu comunicacion sea clara, reconocible y facil de mantener.",
-    "services.detailLocalTitle": "Marketing digital desde Logroño",
-    "services.detailLocalText": "Atendemos proyectos en Logroño, La Rioja y online en España, con servicios adaptados a cada fase del negocio.",
-    "method.kicker": "Nuestra forma de hacerlo",
-    "method.title": "Primero ordenamos. Luego diseñamos. Despues lo movemos.",
-    "method.step1Title": "Mensaje",
-    "method.step1Text": "Aclaramos que vendes, a quien y que accion quieres conseguir.",
-    "method.step2Title": "Piezas",
-    "method.step2Text": "Creamos web, redes, carteles o contenido con una misma direccion visual.",
-    "method.step3Title": "Impulso",
-    "method.step3Text": "Activamos la promocion para que el proyecto llegue a las personas adecuadas.",
-    "portfolio.kicker": "Trabajos",
-    "portfolio.title": "Proyectos con presencia propia, no plantillas sin alma.",
-    "portfolio.transylvaniaTag": "Proyecto cultural",
-    "portfolio.transylvaniaTitle": "Sueno de Transilvania",
-    "portfolio.transylvaniaText": "Un proyecto creado por Flaviu Maxim Capalnas con identidad, relato y presencia online.",
-    "portfolio.dreamTag": "Proyecto web",
-    "portfolio.dreamText": "Portfolio y presencia digital para mostrar servicios, actividad profesional y confianza.",
-    "portfolio.lasPiscinasTag": "Cartas digitales para bares y restaurantes",
-    "portfolio.lasPiscinasText": "Carta digital web para Bar Las Piscinas Fuenmayor, pensada para acceder desde movil mediante codigo QR.",
-    "portfolio.papeo2Tag": "Cartas digitales para bares y restaurantes",
-    "portfolio.papeo2Text": "Carta digital web para Bodegon Papeo 2, organizada por secciones y adaptada para movil.",
-    "portfolio.laGrajeraTag": "Proyecto web",
-    "portfolio.laGrajeraText": "Web oficial para Restaurante La Grajera en Logroño. Diseño responsive, carta digital, reservas, galería, horarios, ubicación y acceso directo a sus canales de contacto.",
-    "company.kicker": "Flamax Media",
-    "company.title": "Una empresa pequena para proyectos que quieren empezar fuerte.",
-    "company.text": "Flamax Media es la empresa de Flaviu Maxim Capalnas, creador de Sueno de Transilvania. Trabajamos en soluciones digitales, promocion, redes sociales, paginas web y material publicitario para personas, negocios y eventos.",
-    "contact.kicker": "El siguiente paso",
-    "contact.title": "Tienes una idea, un negocio o un evento. Nosotros le damos forma digital.",
-    "contact.whatsapp": "Escribir por WhatsApp",
-    "contact.infoLabel": "Datos de contacto",
-    "contact.locationLabel": "Ubicacion",
-    "contact.location": "Logroño, La Rioja",
-    "contact.areaLabel": "Zona de trabajo",
-    "contact.area": "La Rioja y proyectos online en España",
-    "contact.phoneLabel": "Telefono",
-    "footer.rights": "Todos los derechos reservados.",
-    "footer.location": "Logroño, La Rioja"
-  },
-  en: {
-    "meta.title": "Flamax Media | Websites and digital marketing in Logroño",
-    "meta.description": "Flamax Media creates websites, manages social media and designs advertising for businesses, projects and events in Logroño, La Rioja.",
-    "meta.services.title": "Digital marketing services in Logroño | Flamax Media",
-    "meta.services.description": "Digital marketing services in Logroño: websites, social media, advertising posters and event promotion with Flamax Media.",
-    "meta.method.title": "Working method for digital projects | Flamax Media",
-    "meta.method.description": "Learn Flamax Media's method: we organize the message, design the assets and promote your digital project.",
-    "meta.portfolio.title": "Projects and web work | Flamax Media",
-    "meta.portfolio.description": "Explore Flamax Media projects: online presence, portfolios, digital identity and reference work for businesses and cultural projects.",
-    "meta.company.title": "Digital solutions company in Logroño | Flamax Media",
-    "meta.company.description": "Flamax Media is a digital solutions company in Logroño for websites, social media, promotion, advertising and events.",
-    "meta.contact.title": "Contact in Logroño for websites, social media and advertising | Flamax Media",
-    "meta.contact.description": "Contact Flamax Media in Logroño by WhatsApp or email to create your website, manage social media or promote your business.",
-    "nav.services": "Services",
-    "nav.method": "Method",
-    "nav.portfolios": "Projects",
-    "nav.company": "Company",
-    "nav.contact": "Let's talk",
-    "nav.label": "Main navigation",
-    "nav.menu": "Open menu",
-    "nav.language": "Choose language",
-    "hero.kicker": "Websites, social media and advertising for projects that need momentum",
-    "hero.title": "Your idea does not need more noise. It needs presence, design and execution.",
-    "hero.lead": "We create websites, manage social media, design posters and promote events with a clear strategy: help people understand what you do and want to take the next step.",
-    "hero.cta": "Let's talk about your project",
-    "hero.portfolios": "View work",
-    "hero.summaryLabel": "Flamax Media summary",
-    "hero.orbitWeb": "Web",
-    "hero.orbitSocial": "Social",
-    "hero.orbitAds": "Ads",
-    "hero.orbitEvents": "Events",
-    "hero.signalLabel": "Fast plan",
-    "hero.signalTitle": "From idea to digital presence",
-    "hero.signalText": "We define the message, create the assets and activate the channels you need.",
-    "ticker.web": "Websites",
-    "ticker.social": "Social media",
-    "ticker.posters": "Advertising posters",
-    "ticker.events": "Event promotion",
-    "ticker.ideas": "Digital ideas",
-    "seo.kicker": "Digital marketing in Logroño",
-    "seo.title": "Websites, social media and advertising for businesses in La Rioja.",
-    "seo.text": "Flamax Media helps businesses, personal brands, events and cultural projects build a clear digital presence: a website that explains what they offer, coherent social media content and visual assets ready for promotion.",
-    "seo.label": "Digital marketing specialties",
-    "seo.webTitle": "Websites for businesses",
-    "seo.webText": "We create static and dynamic websites to present services, capture contacts and build trust from the first visit.",
-    "seo.socialTitle": "Social media management",
-    "seo.socialText": "We organize the message, prepare content and keep a consistent image so your project is recognizable.",
-    "seo.localTitle": "Service from La Rioja",
-    "seo.localText": "We work from Logroño for clients in La Rioja and online projects across Spain.",
-    "faq.kicker": "Frequently asked questions",
-    "faq.title": "Before starting a digital project.",
-    "faq.servicesQuestion": "What services does Flamax Media offer?",
-    "faq.servicesAnswer": "We create websites, manage social media, design advertising posters and promote events.",
-    "faq.areaQuestion": "Do you only work in Logroño?",
-    "faq.areaAnswer": "We work from Logroño, La Rioja, and also handle online projects across Spain.",
-    "faq.contactQuestion": "How can I request a quote?",
-    "faq.contactAnswer": "You can write by WhatsApp or email explaining what you need, where your project is now and what goal you want to achieve.",
-    "services.label": "Main services",
-    "services.kicker": "Marketing that makes sense",
-    "services.title": "We build what your project needs to look professional and sell better.",
-    "services.intro": "No overcomplication: we analyze what you have, organize what you want to say and build the digital and visual assets you are missing.",
-    "services.webTitle": "Websites that work",
-    "services.webText": "Static and dynamic websites for businesses, services, portfolios, events and personal projects.",
-    "services.askWeb": "Request a website",
-    "services.socialTitle": "Social media with purpose",
-    "services.socialText": "We create profiles, prepare content and keep your image clear and consistent.",
-    "services.postersTitle": "Posters and visual assets",
-    "services.postersText": "Designs for offers, announcements, events, campaigns and promotional material.",
-    "services.eventsTitle": "Events with visibility",
-    "services.eventsText": "We promote events and special projects with content, social media and landing pages.",
-    "services.detailLabel": "Digital services in detail",
-    "services.detailWebTitle": "Web design for businesses and projects",
-    "services.detailWebText": "We create websites to explain services, show work, receive contacts and give a professional image to local businesses, personal brands and events.",
-    "services.detailSocialTitle": "Content and social media",
-    "services.detailSocialText": "We prepare profiles, posts and visual assets so your communication is clear, recognizable and easy to maintain.",
-    "services.detailLocalTitle": "Digital marketing from Logroño",
-    "services.detailLocalText": "We handle projects in Logroño, La Rioja and online across Spain, with services adapted to each stage of the business.",
-    "method.kicker": "How we work",
-    "method.title": "First we organize. Then we design. After that, we push it.",
-    "method.step1Title": "Message",
-    "method.step1Text": "We clarify what you sell, who it is for and which action you want to drive.",
-    "method.step2Title": "Assets",
-    "method.step2Text": "We create websites, social media, posters or content with one visual direction.",
-    "method.step3Title": "Momentum",
-    "method.step3Text": "We activate promotion so the project reaches the right people.",
-    "portfolio.kicker": "Work",
-    "portfolio.title": "Projects with their own presence, not soulless templates.",
-    "portfolio.transylvaniaTag": "Cultural project",
-    "portfolio.transylvaniaTitle": "Sueno de Transilvania",
-    "portfolio.transylvaniaText": "A project created by Flaviu Maxim Capalnas with identity, story and online presence.",
-    "portfolio.dreamTag": "Web project",
-    "portfolio.dreamText": "Portfolio and digital presence to show services, professional activity and trust.",
-    "portfolio.lasPiscinasTag": "Digital menus for bars and restaurants",
-    "portfolio.lasPiscinasText": "Digital web menu for Bar Las Piscinas Fuenmayor, built for mobile access through a QR code.",
-    "portfolio.papeo2Tag": "Digital menus for bars and restaurants",
-    "portfolio.papeo2Text": "Digital web menu for Bodegon Papeo 2, organized by sections and adapted for mobile.",
-    "portfolio.laGrajeraTag": "Web project",
-    "portfolio.laGrajeraText": "Official website for Restaurante La Grajera in Logroño. Responsive design, digital menu, reservations, gallery, opening hours, location and direct access to its contact channels.",
-    "company.kicker": "Flamax Media",
-    "company.title": "A small company for projects that want to start strong.",
-    "company.text": "Flamax Media is the company of Flaviu Maxim Capalnas, creator of Sueno de Transilvania. We work on digital solutions, promotion, social media, websites and advertising material for people, businesses and events.",
-    "contact.kicker": "The next step",
-    "contact.title": "You have an idea, a business or an event. We give it digital shape.",
-    "contact.whatsapp": "Write on WhatsApp",
-    "contact.infoLabel": "Contact details",
-    "contact.locationLabel": "Location",
-    "contact.location": "Logroño, La Rioja",
-    "contact.areaLabel": "Service area",
-    "contact.area": "La Rioja and online projects across Spain",
-    "contact.phoneLabel": "Phone",
-    "footer.rights": "All rights reserved.",
-    "footer.location": "Logroño, La Rioja"
-  }
-};
+function animateMainTitles(){document.querySelectorAll(".word-animate[data-i18n]").forEach((title)=>{const text=title.textContent.trim();title.setAttribute("aria-label",text);title.replaceChildren();text.split(/\s+/).forEach((word,index,words)=>{const span=document.createElement("span");span.className="title-word";span.style.setProperty("--word-index",index);span.setAttribute("aria-hidden","true");span.textContent=word;title.appendChild(span);if(index<words.length-1)title.appendChild(document.createTextNode(" "));});});}
 
-year.textContent = new Date().getFullYear();
+function setLanguage(lang){currentLanguage=translations[lang]?lang:"es";const dictionary=translations[currentLanguage];document.documentElement.lang=currentLanguage;const titleKey=document.body.dataset.titleKey||"meta.home.title";const descriptionKey=document.body.dataset.descriptionKey||"meta.home.description";document.title=dictionary[titleKey];const description=document.querySelector("meta[name='description']");if(description)description.content=dictionary[descriptionKey];document.querySelectorAll("[data-i18n]").forEach((element)=>{const value=dictionary[element.dataset.i18n];if(value)element.textContent=value;});document.querySelectorAll("[data-i18n-aria-label]").forEach((element)=>{const value=dictionary[element.dataset.i18nAriaLabel];if(value)element.setAttribute("aria-label",value);});languageButtons.forEach((button)=>{const active=button.dataset.lang===currentLanguage;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});try{localStorage.setItem("flamax-language",currentLanguage);}catch{}animateMainTitles();}
 
-function animateMainTitles() {
-  document.querySelectorAll(".word-animate[data-i18n]").forEach((title) => {
-    const text = title.textContent.trim();
-    title.setAttribute("aria-label", text);
-    title.classList.add("is-word-animated");
-    title.replaceChildren();
+if(year)year.textContent=new Date().getFullYear();
+if(menuBtn&&navLinks){menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));});navLinks.querySelectorAll("a").forEach((link)=>link.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");}));document.addEventListener("keydown",(event)=>{if(event.key==="Escape"&&navLinks.classList.contains("open")){navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.focus();}});}
+languageButtons.forEach((button)=>button.addEventListener("click",()=>setLanguage(button.dataset.lang)));
 
-    text.split(/\s+/).forEach((word, index, words) => {
-      const span = document.createElement("span");
-      span.className = `title-word title-word-${(index % 4) + 1}`;
-      span.style.setProperty("--word-index", index);
-      span.setAttribute("aria-hidden", "true");
-      span.textContent = word;
-      title.appendChild(span);
+const observer="IntersectionObserver" in window?new IntersectionObserver((entries,instance)=>{entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");instance.unobserve(entry.target);}});},{threshold:.08,rootMargin:"0px 0px -24px"}):null;document.querySelectorAll(".reveal").forEach((element)=>{if(observer)observer.observe(element);else element.classList.add("is-visible");});
 
-      if (index < words.length - 1) {
-        title.appendChild(document.createTextNode(" "));
-      }
-    });
-  });
-}
+const dialog=document.getElementById("projectDialog");let dialogOpener=null;
+function openProject(key){if(!dialog)return;const data=projectData[currentLanguage][key];if(!data)return;dialogOpener=document.querySelector(`[data-project="${key}"]`);document.getElementById("dialogTitle").textContent=data.title;document.getElementById("dialogCategory").textContent=data.category;document.getElementById("dialogDescription").textContent=data.description;const features=document.getElementById("dialogFeatures");features.replaceChildren(...data.features.map((feature)=>{const li=document.createElement("li");li.textContent=feature;return li;}));const techWrap=document.getElementById("dialogTechWrap");techWrap.hidden=!data.tech;document.getElementById("dialogTech").textContent=data.tech||"";const link=document.getElementById("dialogLink");link.hidden=!data.url;if(data.url)link.href=data.url;document.getElementById("dialogPrivate").textContent=data.privateNote||"";const media=document.getElementById("dialogMedia");media.replaceChildren();if(data.image){const img=document.createElement("img");img.src=data.image;img.alt=data.alt||"";img.width=1200;img.height=750;media.appendChild(img);}else{const visual=document.createElement("div");visual.className=`project-visual placeholder ${data.visual||""}`;const strong=document.createElement("strong");strong.textContent=data.title;const small=document.createElement("small");small.textContent=data.category;visual.append(strong,small);media.appendChild(visual);}dialog.showModal();document.body.style.overflow="hidden";}
+document.querySelectorAll("[data-project]").forEach((card)=>card.addEventListener("click",()=>openProject(card.dataset.project)));
+if(dialog){dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",(event)=>{const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});dialog.addEventListener("close",()=>{document.body.style.overflow="";if(dialogOpener)dialogOpener.focus();});}
 
-function setLanguage(lang) {
-  const dictionary = translations[lang] || translations.es;
+let installPrompt=null;const installButton=document.getElementById("installApp");window.addEventListener("beforeinstallprompt",(event)=>{event.preventDefault();installPrompt=event;if(installButton)setTimeout(()=>{if(installPrompt)installButton.hidden=false;},8000);});if(installButton)installButton.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});window.addEventListener("appinstalled",()=>{if(installButton)installButton.hidden=true;});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));}
 
-  document.documentElement.lang = lang;
-  const titleKey = document.body.dataset.titleKey || "meta.title";
-  const descriptionKey = document.body.dataset.descriptionKey || "meta.description";
-  document.title = dictionary[titleKey] || dictionary["meta.title"];
-  document.querySelector("meta[name='description']").setAttribute("content", dictionary[descriptionKey] || dictionary["meta.description"]);
-
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
-    const key = element.getAttribute("data-i18n");
-    element.textContent = dictionary[key];
-  });
-
-  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
-    const key = element.getAttribute("data-i18n-aria-label");
-    element.setAttribute("aria-label", dictionary[key]);
-  });
-
-  animateMainTitles();
-
-  languageButtons.forEach((button) => {
-    const isActive = button.dataset.lang === lang;
-    button.classList.toggle("active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
-
-  localStorage.setItem("flamax-language", lang);
-}
-
-function initPortfolioDepthEffect() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
-
-  document.querySelectorAll(".portfolio-card").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-
-      card.style.setProperty("--depth-rotate-x", `${(-y * 10).toFixed(2)}deg`);
-      card.style.setProperty("--depth-rotate-y", `${(x * 10).toFixed(2)}deg`);
-    });
-
-    card.addEventListener("pointerleave", () => {
-      card.style.setProperty("--depth-rotate-x", "0deg");
-      card.style.setProperty("--depth-rotate-y", "0deg");
-    });
-  });
-}
-
-menuBtn.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(isOpen));
-});
-
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-  });
-});
-
-languageButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    setLanguage(button.dataset.lang);
-  });
-});
-
-initPortfolioDepthEffect();
-setLanguage(localStorage.getItem("flamax-language") || "es");
+let savedLanguage="es";try{savedLanguage=localStorage.getItem("flamax-language")||"es";}catch{}setLanguage(savedLanguage);

@@ -1,0 +1,101 @@
+import fs from "node:fs";
+
+const baseUrl = "http://127.0.0.1:4173";
+const debugUrl = "http://127.0.0.1:9223";
+const pages = ["index.html", "servicios.html", "portfolios.html", "metodo.html", "empresa.html", "contacto.html"];
+const widths = [360, 390, 768, 1024, 1440];
+const failures = [];
+const exceptions = [];
+
+const target = await fetch(`${debugUrl}/json/new?${encodeURIComponent("about:blank")}`, {method: "PUT"}).then((response) => response.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => { socket.addEventListener("open", resolve, {once: true}); socket.addEventListener("error", reject, {once: true}); });
+let sequence = 0;
+const pending = new Map();
+socket.addEventListener("message", (event) => {
+  const message = JSON.parse(event.data);
+  if (message.id && pending.has(message.id)) {
+    const {resolve, reject} = pending.get(message.id);
+    pending.delete(message.id);
+    if (message.error) reject(new Error(message.error.message)); else resolve(message.result || {});
+  }
+  if (message.method === "Runtime.exceptionThrown") exceptions.push(message.params.exceptionDetails.text);
+});
+
+function send(method, params = {}) {
+  return new Promise((resolve, reject) => {
+    const id = ++sequence;
+    pending.set(id, {resolve, reject});
+    socket.send(JSON.stringify({id, method, params}));
+  });
+}
+const pause = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+async function evaluate(expression, awaitPromise = false) {
+  const result = await send("Runtime.evaluate", {expression, awaitPromise, returnByValue: true});
+  if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
+  return result.result.value;
+}
+
+await send("Page.enable");
+await send("Runtime.enable");
+await send("Log.enable");
+fs.mkdirSync("/tmp/flamax-media-qa", {recursive: true});
+
+for (const width of widths) {
+  await send("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor: 1, mobile: width < 600});
+  for (const page of pages) {
+    const response = await send("Page.navigate", {url: `${baseUrl}/${page}`});
+    if (response.errorText) failures.push(`${width}px ${page}: navigation ${response.errorText}`);
+    await pause(500);
+    await evaluate(`(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,25));}scrollTo(0,0);await new Promise(r=>setTimeout(r,80));return true})()`, true);
+    const result = await evaluate(`({
+      overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth + 1,
+      h1: document.querySelectorAll('h1').length,
+      brokenImages: [...document.images].filter(img => img.complete && !img.naturalWidth).map(img => img.src),
+      hiddenTitleWords: [...document.querySelectorAll('.title-word')].filter(word => Number.parseFloat(getComputedStyle(word).opacity) < .99).length,
+      lang: document.documentElement.lang
+    })`);
+    if (result.overflow) failures.push(`${width}px ${page}: horizontal overflow`);
+    if (result.h1 !== 1) failures.push(`${width}px ${page}: expected one h1, got ${result.h1}`);
+    if (result.brokenImages.length) failures.push(`${width}px ${page}: broken images ${result.brokenImages.join(", ")}`);
+    if (result.hiddenTitleWords) failures.push(`${width}px ${page}: ${result.hiddenTitleWords} title words remain hidden`);
+    if (result.lang !== "es") failures.push(`${width}px ${page}: unexpected initial language ${result.lang}`);
+  }
+
+  await send("Page.navigate", {url: `${baseUrl}/portfolios.html`});
+  await pause(850);
+  const columns = await evaluate(`getComputedStyle(document.querySelector('.portfolio-grid')).gridTemplateColumns.split(' ').length`);
+  const expectedColumns = width <= 820 ? 2 : width <= 1100 ? 3 : 4;
+  if (columns !== expectedColumns) failures.push(`${width}px portfolio: expected ${expectedColumns} columns, got ${columns}`);
+  const modalOpened = await evaluate(`(document.querySelector('[data-project="metal-management"]').click(), document.getElementById('projectDialog').open)`);
+  if (!modalOpened) failures.push(`${width}px portfolio: modal did not open`);
+  await send("Input.dispatchKeyEvent", {type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27});
+  await send("Input.dispatchKeyEvent", {type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27});
+  await pause(100);
+  if (await evaluate(`document.getElementById('projectDialog').open`)) failures.push(`${width}px portfolio: Escape did not close modal`);
+  const languageResult = await evaluate(`(document.querySelector('[data-lang="en"]').click(), {lang:document.documentElement.lang,title:document.querySelector('h1').getAttribute('aria-label')})`);
+  if (languageResult.lang !== "en" || !languageResult.title.includes("Solutions")) failures.push(`${width}px portfolio: English switch failed`);
+  await evaluate(`document.querySelector('[data-lang="es"]').click()`);
+  const shot = await send("Page.captureScreenshot", {format: "png", captureBeyondViewport: false});
+  fs.writeFileSync(`/tmp/flamax-media-qa/portfolio-${width}.png`, Buffer.from(shot.data, "base64"));
+}
+
+await send("Page.navigate", {url: `${baseUrl}/index.html`});
+await pause(700);
+const swScope = await evaluate(`navigator.serviceWorker.getRegistration().then(r=>r&&r.scope)`, true);
+if (!swScope || !swScope.startsWith(baseUrl)) failures.push("PWA: service worker registration missing");
+await send("Network.enable");
+await send("Network.emulateNetworkConditions", {offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0});
+await send("Page.navigate", {url: `${baseUrl}/servicios.html`});
+await pause(500);
+const offlineHeading = await evaluate(`document.querySelector('h1')?.getAttribute('aria-label') || document.querySelector('h1')?.textContent || ''`);
+if (!offlineHeading.includes("Tecnología")) failures.push("PWA: cached navigation was not available offline");
+await send("Network.emulateNetworkConditions", {offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1});
+
+socket.close();
+if (exceptions.length) failures.push(`JavaScript exceptions: ${exceptions.join(" | ")}`);
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+console.log(`Browser QA passed for ${pages.length} pages at ${widths.join(", ")}px; portfolio modal, bilingual switch and service worker verified.`);
