@@ -1,4 +1,4 @@
-const CACHE_VERSION = "flamax-v20261226-3";
+const CACHE_VERSION = "flamax-v20261226-4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -8,8 +8,8 @@ const CORE_ASSETS = [
   "./empresa.html",
   "./contacto.html",
   "./offline.html",
-  "./css/style.css?v=20261226",
-  "./js/main.js?v=20261226",
+  "./css/style.css?v=20261226-2",
+  "./js/main.js?v=20261226-2",
   "./manifest.webmanifest",
   "./assets/img/logo-512.webp",
   "./assets/img/icon-192.png",

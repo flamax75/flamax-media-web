@@ -70,13 +70,108 @@ const menuBtn = document.querySelector(".menu-btn");
 const navLinks = document.getElementById("navLinks");
 const languageButtons = document.querySelectorAll("[data-lang]");
 
-function animateMainTitles(){document.querySelectorAll(".word-animate[data-i18n]").forEach((title)=>{const text=title.textContent.trim();title.setAttribute("aria-label",text);title.replaceChildren();text.split(/\s+/).forEach((word,index,words)=>{const span=document.createElement("span");span.className="title-word";span.style.setProperty("--word-index",index);span.setAttribute("aria-hidden","true");span.textContent=word;title.appendChild(span);if(index<words.length-1)title.appendChild(document.createTextNode(" "));});});}
+const cinematicTitleSelector="main h1, .section-heading h2, .python-copy > h2, .cta-panel h2, .decision-note h2, .methodology-copy h2, .contact-guide h2";
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+let titleObserver=null;
+const randomBetween=(minimum,maximum)=>Math.random()*(maximum-minimum)+minimum;
 
-function setLanguage(lang){currentLanguage=translations[lang]?lang:"es";const dictionary=translations[currentLanguage];document.documentElement.lang=currentLanguage;const titleKey=document.body.dataset.titleKey||"meta.home.title";const descriptionKey=document.body.dataset.descriptionKey||"meta.home.description";document.title=dictionary[titleKey];const description=document.querySelector("meta[name='description']");if(description)description.content=dictionary[descriptionKey];document.querySelectorAll("[data-i18n]").forEach((element)=>{const value=dictionary[element.dataset.i18n];if(value)element.textContent=value;});document.querySelectorAll("[data-i18n-aria-label]").forEach((element)=>{const value=dictionary[element.dataset.i18nAriaLabel];if(value)element.setAttribute("aria-label",value);});languageButtons.forEach((button)=>{const active=button.dataset.lang===currentLanguage;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});try{localStorage.setItem("flamax-language",currentLanguage);}catch{}animateMainTitles();}
+function setLetterPath(letter,index,total){
+  const mobile=window.matchMedia("(max-width: 600px)").matches;
+  const xRange=mobile?24:58;
+  const yRange=mobile?18:42;
+  const direction=Math.random()>.5?1:-1;
+  letter.style.setProperty("--x-start",`${(randomBetween(xRange*.45,xRange)*direction).toFixed(1)}px`);
+  letter.style.setProperty("--y-start",`${randomBetween(-yRange,yRange).toFixed(1)}px`);
+  letter.style.setProperty("--r-start",`${randomBetween(-22,22).toFixed(1)}deg`);
+  letter.style.setProperty("--x-mid-one",`${randomBetween(-xRange*.7,xRange*.7).toFixed(1)}px`);
+  letter.style.setProperty("--y-mid-one",`${randomBetween(-yRange*.75,yRange*.75).toFixed(1)}px`);
+  letter.style.setProperty("--r-mid-one",`${randomBetween(-13,13).toFixed(1)}deg`);
+  letter.style.setProperty("--x-mid-two",`${randomBetween(-xRange*.3,xRange*.3).toFixed(1)}px`);
+  letter.style.setProperty("--y-mid-two",`${randomBetween(-yRange*.32,yRange*.32).toFixed(1)}px`);
+  letter.style.setProperty("--r-mid-two",`${randomBetween(-6,6).toFixed(1)}deg`);
+  letter.style.setProperty("--x-settle-one",`${randomBetween(-3.2,3.2).toFixed(1)}px`);
+  letter.style.setProperty("--y-settle-one",`${randomBetween(-2.4,2.4).toFixed(1)}px`);
+  letter.style.setProperty("--r-settle-one",`${randomBetween(-1.5,1.5).toFixed(1)}deg`);
+  letter.style.setProperty("--x-settle-two",`${randomBetween(-.8,.8).toFixed(1)}px`);
+  letter.style.setProperty("--y-settle-two",`${randomBetween(-.6,.6).toFixed(1)}px`);
+  letter.style.setProperty("--r-settle-two",`${randomBetween(-.35,.35).toFixed(2)}deg`);
+  letter.style.setProperty("--letter-duration",`${randomBetween(4.15,5.35).toFixed(2)}s`);
+  const wave=Math.sin((index/Math.max(total-1,1))*Math.PI)*.16;
+  letter.style.setProperty("--letter-delay",`${randomBetween(0,.3)+wave}s`);
+}
+
+function prepareTitle(title){
+  clearTimeout(title.rearmTimer);
+  title.classList.remove("title-chaos-animate","is-settled");
+  title.classList.add("title-chaos-ready");
+  const letters=[...title.querySelectorAll(".title-letter")];
+  letters.forEach((letter,index)=>setLetterPath(letter,index,letters.length));
+  title.dataset.titleArmed="true";
+}
+
+function settleTitle(title){
+  title.classList.remove("title-chaos-ready","title-chaos-animate");
+  title.classList.add("is-settled");
+  title.dataset.titleArmed="false";
+}
+
+function playTitle(title){
+  if(title.dataset.titleArmed!=="true")return;
+  title.dataset.titleArmed="false";
+  title.classList.remove("title-chaos-ready","is-settled");
+  void title.offsetWidth;
+  title.classList.add("title-chaos-animate");
+  const letters=[...title.querySelectorAll(".title-letter")];
+  let completed=0;
+  letters.forEach((letter)=>letter.addEventListener("animationend",()=>{completed+=1;if(completed===letters.length)settleTitle(title);},{once:true}));
+}
+
+function buildCinematicTitles(){
+  if(titleObserver)titleObserver.disconnect();
+  const titles=[...document.querySelectorAll(cinematicTitleSelector)].filter((title)=>title.dataset.i18n);
+  titles.forEach((title)=>{
+    const text=title.textContent.trim();
+    title.className=title.className.replace(/\b(?:cinematic-title|title-chaos-ready|title-chaos-animate|is-settled)\b/g,"").replace(/\s+/g," ").trim();
+    title.classList.add("cinematic-title");
+    title.setAttribute("aria-label",text);
+    title.replaceChildren();
+    text.split(/\s+/).forEach((word,wordIndex,words)=>{
+      const wordSpan=document.createElement("span");
+      wordSpan.className="title-word";
+      wordSpan.setAttribute("aria-hidden","true");
+      [...word].forEach((character)=>{
+        const letter=document.createElement("span");
+        letter.className="title-letter";
+        letter.textContent=character;
+        wordSpan.appendChild(letter);
+      });
+      title.appendChild(wordSpan);
+      if(wordIndex<words.length-1)title.appendChild(document.createTextNode(" "));
+    });
+    if(reducedMotion.matches)settleTitle(title);else prepareTitle(title);
+  });
+  if(reducedMotion.matches||!("IntersectionObserver" in window)){titles.forEach(settleTitle);return;}
+  titleObserver=new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      const title=entry.target;
+      if(entry.isIntersecting){
+        clearTimeout(title.rearmTimer);
+        if(entry.intersectionRatio>=.15)playTitle(title);
+      }else if(entry.intersectionRatio===0){
+        clearTimeout(title.rearmTimer);
+        title.rearmTimer=setTimeout(()=>prepareTitle(title),420);
+      }
+    });
+  },{threshold:[0,.15,.4]});
+  titles.forEach((title)=>titleObserver.observe(title));
+}
+
+function setLanguage(lang){currentLanguage=translations[lang]?lang:"es";const dictionary=translations[currentLanguage];document.documentElement.lang=currentLanguage;const titleKey=document.body.dataset.titleKey||"meta.home.title";const descriptionKey=document.body.dataset.descriptionKey||"meta.home.description";document.title=dictionary[titleKey];const description=document.querySelector("meta[name='description']");if(description)description.content=dictionary[descriptionKey];document.querySelectorAll("[data-i18n]").forEach((element)=>{const value=dictionary[element.dataset.i18n];if(value)element.textContent=value;});document.querySelectorAll("[data-i18n-aria-label]").forEach((element)=>{const value=dictionary[element.dataset.i18nAriaLabel];if(value)element.setAttribute("aria-label",value);});languageButtons.forEach((button)=>{const active=button.dataset.lang===currentLanguage;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});try{localStorage.setItem("flamax-language",currentLanguage);}catch{}buildCinematicTitles();}
 
 if(year)year.textContent=new Date().getFullYear();
 if(menuBtn&&navLinks){menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));});navLinks.querySelectorAll("a").forEach((link)=>link.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");}));document.addEventListener("keydown",(event)=>{if(event.key==="Escape"&&navLinks.classList.contains("open")){navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.focus();}});}
 languageButtons.forEach((button)=>button.addEventListener("click",()=>setLanguage(button.dataset.lang)));
+reducedMotion.addEventListener?.("change",()=>buildCinematicTitles());
 
 const observer="IntersectionObserver" in window?new IntersectionObserver((entries,instance)=>{entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");instance.unobserve(entry.target);}});},{threshold:.08,rootMargin:"0px 0px -24px"}):null;document.querySelectorAll(".reveal").forEach((element)=>{if(observer)observer.observe(element);else element.classList.add("is-visible");});
 

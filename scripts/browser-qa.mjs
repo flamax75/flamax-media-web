@@ -52,13 +52,16 @@ for (const width of widths) {
       overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth + 1,
       h1: document.querySelectorAll('h1').length,
       brokenImages: [...document.images].filter(img => img.complete && !img.naturalWidth).map(img => img.src),
-      hiddenTitleWords: [...document.querySelectorAll('.title-word')].filter(word => Number.parseFloat(getComputedStyle(word).opacity) < .99).length,
+      cinematicTitles: document.querySelectorAll('.cinematic-title').length,
+      titleLetters: document.querySelectorAll('.title-letter').length,
+      labelledTitles: [...document.querySelectorAll('.cinematic-title')].every(title => Boolean(title.getAttribute('aria-label'))),
       lang: document.documentElement.lang
     })`);
     if (result.overflow) failures.push(`${width}px ${page}: horizontal overflow`);
     if (result.h1 !== 1) failures.push(`${width}px ${page}: expected one h1, got ${result.h1}`);
     if (result.brokenImages.length) failures.push(`${width}px ${page}: broken images ${result.brokenImages.join(", ")}`);
-    if (result.hiddenTitleWords) failures.push(`${width}px ${page}: ${result.hiddenTitleWords} title words remain hidden`);
+    if (!result.cinematicTitles || !result.titleLetters) failures.push(`${width}px ${page}: cinematic titles were not built`);
+    if (!result.labelledTitles) failures.push(`${width}px ${page}: cinematic title lacks an accessible label`);
     if (result.lang !== "es") failures.push(`${width}px ${page}: unexpected initial language ${result.lang}`);
   }
 
@@ -80,6 +83,30 @@ for (const width of widths) {
   fs.writeFileSync(`/tmp/flamax-media-qa/portfolio-${width}.png`, Buffer.from(shot.data, "base64"));
 }
 
+await send("Emulation.setDeviceMetricsOverride", {width: 390, height: 844, deviceScaleFactor: 1, mobile: true});
+await send("Page.navigate", {url: `${baseUrl}/index.html`});
+await pause(6400);
+let animationState = await evaluate(`({settled:document.querySelector('h1').classList.contains('is-settled'),visible:[...document.querySelectorAll('h1 .title-letter')].every(letter=>Number.parseFloat(getComputedStyle(letter).opacity)>.99),marquee:getComputedStyle(document.querySelector('.principle-track')).animationName,duration:getComputedStyle(document.querySelector('h1 .title-letter')).getPropertyValue('--letter-duration')})`);
+if (!animationState.settled || !animationState.visible) failures.push("Title animation: initial mobile title did not settle legibly");
+if (animationState.marquee !== "principle-marquee") failures.push("Yellow strip: continuous marquee animation missing");
+const duration = Number.parseFloat(animationState.duration);
+if (duration < 4 || duration > 6) failures.push(`Title animation: unexpected duration ${animationState.duration}`);
+await evaluate(`document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelector('.principle-strip').offsetTop+innerHeight)`);
+await pause(650);
+if (!await evaluate(`document.querySelector('h1').classList.contains('title-chaos-ready')`)) failures.push("Title animation: title was not rearmed after leaving the viewport");
+await evaluate(`scrollTo(0,0)`);
+await pause(300);
+if (!await evaluate(`document.querySelector('h1').classList.contains('title-chaos-animate')`)) failures.push("Title animation: title did not replay when re-entering the viewport");
+await pause(6400);
+if (!await evaluate(`document.querySelector('h1').classList.contains('is-settled')`)) failures.push("Title animation: replay did not settle");
+
+await send("Emulation.setEmulatedMedia", {media: "screen", features: [{name: "prefers-reduced-motion", value: "reduce"}]});
+await send("Page.navigate", {url: `${baseUrl}/index.html?reduced-motion=1`});
+await pause(600);
+const reducedState = await evaluate(`({settled:document.querySelector('h1').classList.contains('is-settled'),opacity:[...document.querySelectorAll('h1 .title-letter')].every(letter=>Number.parseFloat(getComputedStyle(letter).opacity)>.99),titleAnimation:getComputedStyle(document.querySelector('h1 .title-letter')).animationName,marqueeAnimation:getComputedStyle(document.querySelector('.principle-track')).animationName})`);
+if (!reducedState.settled || !reducedState.opacity || reducedState.titleAnimation !== "none" || reducedState.marqueeAnimation !== "none") failures.push("Reduced motion: animations were not disabled cleanly");
+await send("Emulation.setEmulatedMedia", {media: "screen", features: [{name: "prefers-reduced-motion", value: "no-preference"}]});
+
 await send("Page.navigate", {url: `${baseUrl}/index.html`});
 await pause(700);
 const swScope = await evaluate(`navigator.serviceWorker.getRegistration().then(r=>r&&r.scope)`, true);
@@ -98,4 +125,4 @@ if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-console.log(`Browser QA passed for ${pages.length} pages at ${widths.join(", ")}px; portfolio modal, bilingual switch and service worker verified.`);
+console.log(`Browser QA passed for ${pages.length} pages at ${widths.join(", ")}px; recurring title animation, reduced motion, yellow marquee, portfolio modal, bilingual switch and service worker verified.`);
