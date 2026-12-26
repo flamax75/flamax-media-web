@@ -85,19 +85,19 @@ for (const width of widths) {
 
 await send("Emulation.setDeviceMetricsOverride", {width: 390, height: 844, deviceScaleFactor: 1, mobile: true});
 await send("Page.navigate", {url: `${baseUrl}/index.html`});
-await pause(6400);
+await pause(5100);
 let animationState = await evaluate(`({settled:document.querySelector('h1').classList.contains('is-settled'),visible:[...document.querySelectorAll('h1 .title-letter')].every(letter=>Number.parseFloat(getComputedStyle(letter).opacity)>.99),marquee:getComputedStyle(document.querySelector('.principle-track')).animationName,duration:getComputedStyle(document.querySelector('h1 .title-letter')).getPropertyValue('--letter-duration')})`);
 if (!animationState.settled || !animationState.visible) failures.push("Title animation: initial mobile title did not settle legibly");
 if (animationState.marquee !== "principle-marquee") failures.push("Yellow strip: continuous marquee animation missing");
 const duration = Number.parseFloat(animationState.duration);
-if (duration < 4 || duration > 6) failures.push(`Title animation: unexpected duration ${animationState.duration}`);
+if (duration < 3 || duration > 4.5) failures.push(`Title animation: unexpected duration ${animationState.duration}`);
 await evaluate(`document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelector('.principle-strip').offsetTop+innerHeight)`);
 await pause(650);
 if (!await evaluate(`document.querySelector('h1').classList.contains('title-chaos-ready')`)) failures.push("Title animation: title was not rearmed after leaving the viewport");
 await evaluate(`scrollTo(0,0)`);
 await pause(300);
 if (!await evaluate(`document.querySelector('h1').classList.contains('title-chaos-animate')`)) failures.push("Title animation: title did not replay when re-entering the viewport");
-await pause(6400);
+await pause(5100);
 if (!await evaluate(`document.querySelector('h1').classList.contains('is-settled')`)) failures.push("Title animation: replay did not settle");
 
 await send("Emulation.setEmulatedMedia", {media: "screen", features: [{name: "prefers-reduced-motion", value: "reduce"}]});

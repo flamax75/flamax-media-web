@@ -95,7 +95,7 @@ function setLetterPath(letter,index,total){
   letter.style.setProperty("--x-settle-two",`${randomBetween(-.8,.8).toFixed(1)}px`);
   letter.style.setProperty("--y-settle-two",`${randomBetween(-.6,.6).toFixed(1)}px`);
   letter.style.setProperty("--r-settle-two",`${randomBetween(-.35,.35).toFixed(2)}deg`);
-  letter.style.setProperty("--letter-duration",`${randomBetween(4.15,5.35).toFixed(2)}s`);
+  letter.style.setProperty("--letter-duration",`${randomBetween(3.05,4).toFixed(2)}s`);
   const wave=Math.sin((index/Math.max(total-1,1))*Math.PI)*.16;
   letter.style.setProperty("--letter-delay",`${randomBetween(0,.3)+wave}s`);
 }
